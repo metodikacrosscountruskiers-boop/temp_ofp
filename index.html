@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детский клуб общей физической подготовки «Темп» | Мурино</title>
+    <meta name="description" content="Детский клуб общего физического развития «Темп» в Мурино. Групповые и индивидуальные тренировки для детей 5-7 лет. Тренер с опытом более 10 лет.">
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Переменные (Цветовая гамма по листовке) --- */
+        :root {
+            --primary-blue: #0a2540;
+            --secondary-blue: #1a4a7a;
+            --accent-orange: #f97316;
+            --accent-orange-hover: #ea580c;
+            --light-cyan: #38bdf8;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        /* --- Базовые настройки --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Кнопки --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.6);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+
+        /* --- Шапка (Header) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 37, 64, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 900;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .logo i {
+            color: var(--light-cyan);
+            font-size: 24px;
+            margin-right: 10px; /* Отступ только для иконки */
+        }
+
+        .logo span {
+            color: var(--accent-orange);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        .header-phone {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-phone i {
+            color: var(--accent-orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* --- Главный экран (Hero) --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* Динамичные фигуры на фоне */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 50vw;
+            height: 120%;
+            background: var(--accent-orange);
+            transform: skewX(-15deg);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top right, var(--bg-light) 49%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-orange);
+            display: block;
+            font-size: 18px; /* Уменьшили размер для длинной фразы */
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        /* Плашка "Идет набор" */
+        .badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.4);
+            transform: rotate(5deg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+            100% { transform: rotate(5deg) scale(1); }
+        }
+
+        /* --- Секции --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Почему ОФП --- */
+        .why-ofp {
+            background-color: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid var(--accent-orange);
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .why-icon {
+            font-size: 40px;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+            background: rgba(249, 115, 22, 0.1);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .why-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* --- О зале (Инфраструктура) --- */
+        .facility {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .facility .section-title, .facility .section-subtitle {
+            color: white;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .facility-image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .facility-image-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .facility-image-grid img:hover {
+            transform: scale(1.05);
+        }
+
+        .facility-image-grid img:nth-child(1) {
+            grid-column: 1 / -1;
+            height: 250px;
+        }
+
+        .facility-list li {
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .facility-list i {
+            color: var(--light-cyan);
+            font-size: 24px;
+            margin-top: 2px;
+        }
+
+        /* --- Тренер --- */
+        .coach {
+            background: white;
+        }
+
+        .coach-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--bg-light);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .coach-photo {
+            width: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            aspect-ratio: 3/4;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .coach-info h3 {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .coach-info .coach-title {
+            color: var(--accent-orange);
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .coach-info ul {
+            margin-top: 20px;
+        }
+
+        .coach-info li {
+            margin-bottom: 15px;
+            font-size: 16px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .coach-info li i {
+            color: var(--accent-orange);
+            margin-top: 5px;
+        }
+
+        /* --- Расписание и Цены --- */
+        .pricing {
+            background: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .price-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+        }
+
+        .price-card.featured {
+            border-color: var(--accent-orange);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.15);
+        }
+
+        .price-card.featured::before {
+            content: 'Идет набор!';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-orange);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .price-card h3 {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent-orange);
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+        }
+
+        .price-amount span {
+            font-size: 18px;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .price-features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .price-features li {
+            margin-bottom: 10px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features i {
+            color: #10b981;
+        }
+
+        .schedule-box {
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .schedule-item {
+            text-align: center;
+        }
+
+        .schedule-item i {
+            font-size: 30px;
+            color: var(--light-cyan);
+            margin-bottom: 10px;
+        }
+
+        .schedule-item h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* --- Контакты и Футер --- */
+        .contact {
+            background: white;
+            padding-bottom: 50px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .social-btn.vk { background: #0077FF; }
+        .social-btn.tg { background: #0088cc; }
+        .social-btn.wa { background: #25D366; }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 5px solid var(--accent-orange);
+        }
+
+        /* --- Анимации появления --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 40px;
+            }
+            .hero-text h1 { font-size: 42px; }
+            .hero-text p { margin: 0 auto 30px; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { display: none; /* Скрываем на планшетах для чистоты */}
+            
+            .facility-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .coach-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .coach-info li { text-align: left; }
+            .coach-photo { max-width: 300px; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .header-phone { display: none; }
+            .hero-buttons { flex-direction: column; }
+            .hero { height: auto; padding: 120px 0 80px; }
+            .section-title { font-size: 32px; }
+            .schedule-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-stopwatch"></i>
+                ТЕМ<span>П</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#why-ofp">Зачем ОФП?</a></li>
+                    <li><a href="#facility">Наш зал</a></li>
+                    <li><a href="#coach">Тренер</a></li>
+                    <li><a href="#pricing">Цены и расписание</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-phone">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+79216793200">+7 (921) 679-32-00</a>
+            </div>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1>
+                    <span>ДЕТСКИЙ КЛУБ ОБЩЕЙ ФИЗИЧЕСКОЙ ПОДГОТОВКИ</span>
+                    ТЕМП
+                </h1>
+                <p>Развиваем скорость, выносливость и координацию. Прививаем любовь к движению с детства.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Записаться на тренировку</a>
+                    <a href="#pricing" class="btn btn-outline">Узнать цены</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="badge">Открыт набор 5-7 лет!</div>
+                <!-- ВАШЕ ФОТО: Замените ссылку ниже на фото детей в зале -->
+                <img src="https://images.unsplash.com/photo-1544413660-299165566b1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Дети на тренировке">
+            </div>
+        </div>
+    </section>
+
+    <!-- Почему ОФП -->
+    <section id="why-ofp" class="why-ofp">
+        <div class="container">
+            <h2 class="section-title reveal">Почему не конкретный вид спорта, а ОФП?</h2>
+            <p class="section-subtitle reveal">В возрасте 5-7 лет узкая специализация может навредить. Общая физическая подготовка — это фундамент для любого вида спорта и просто здорового будущего.</p>
+            
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-child-reaching"></i></div>
+                    <h3>Чувство тела</h3>
+                    <p>Ребенок учится понимать, как двигаться, управлять своим телом, развивает координацию и ловкость.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Крепкое здоровье</h3>
+                    <p>Укрепляем мышцы туловища, формируем правильную осанку и повышаем иммунитет через движение.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
+                    <h3>Любовь к спорту</h3>
+                    <p>Игровой формат тренировок помогает быстрее и легче полюбить движение без лишнего стресса.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>База для будущего</h3>
+                    <p>После ОФП ребенку будет легче и безопаснее начинать в любом профессиональном виде спорта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наш зал -->
+    <section id="facility" class="facility">
+        <div class="container">
+            <h2 class="section-title reveal">Комфорт и безопасность</h2>
+            <p class="section-subtitle reveal">Мы создали все условия, чтобы дети занимались с удовольствием, а родители были спокойны.</p>
+            
+            <div class="facility-grid">
+                <div class="facility-image-grid reveal">
+                    <!-- ВАШИ ФОТО ЗАЛА: Замените ссылки на реальные фото зала, матов, инвентаря -->
+                    <img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Спортивный зал">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Маты">
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Инвентарь">
+                </div>
+                <div class="reveal">
+                    <ul class="facility-list">
+                        <li><i class="fa-solid fa-users"></i> <div><strong>Мини-группы до 8 человек.</strong> Тренер уделяет внимание каждому ребенку.</div></li>
+                        <li><i class="fa-solid fa-temperature-half"></i> <div><strong>Теплый и светлый зал.</strong> Много естественного света и качественная вентиляция.</div></li>
+                        <li><i class="fa-solid fa-mattress-pillow"></i> <div><strong>Безопасное покрытие.</strong> На полу профессиональные маты, весь инвентарь сертифицирован.</div></li>
+                        <li><i class="fa-solid fa-bottle-water"></i> <div><strong>Питьевая вода и туалет.</strong> Находятся в шаговой доступности, прямо рядом с залом.</div></li>
+                        <li><i class="fa-solid fa-location-dot"></i> <div><strong>Удобное расположение.</strong> На базе ЦО №4 (Мурино, ул. Графская, 10).</div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тренер -->
+    <section id="coach" class="coach">
+        <div class="container">
+            <h2 class="section-title reveal">Ваш тренер</h2>
+            <p class="section-subtitle reveal">Профессиональный подход, подтвержденный опытом и научной базой.</p>
+            
+            <div class="coach-content reveal">
+                <!-- ВАШЕ ФОТО: Замените ссылку на ваш профессиональный портрет -->
+                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Тренер Александр" class="coach-photo">
+                <div class="coach-info">
+                    <h3>Манжула Александр Сергеевич</h3>
+                    <span class="coach-title">Основатель клуба «Темп», тренер по ОФП</span>
+                    
+                    <ul>
+                        <li><i class="fa-solid fa-graduation-cap"></i> <div><strong>Образование:</strong> НГУ им. Лесгафта (Бакалавриат и Магистратура с отличием). Аспирантура СПБНИИФК.</div></li>
+                        <li><i class="fa-solid fa-flask"></i> <div><strong>Наука:</strong> Сфера научной деятельности — ситуационно-игровая методика обучения детей. Готовится к защите кандидатской диссертации.</div></li>
+                        <li><i class="fa-solid fa-school"></i> <div><strong>Опыт в школе:</strong> Учитель физкультуры в ЦО №4 (5 лет, высшая категория).</div></li>
+                        <li><i class="fa-solid fa-medal"></i> <div><strong>Спорт:</strong> Тренер в СШОР №2 Невского района СПб (более 7 лет).</div></li>
+                        <li><i class="fa-solid fa-clock"></i> <div><strong>Стаж:</strong> Общий стаж работы с детьми более 10 лет.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены и Расписание -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2 class="section-title reveal">Услуги и стоимость</h2>
+            <p class="section-subtitle reveal">Прозрачные цены. Первое занятие — знакомство с тренером и залом.</p>
+
+            <div class="schedule-box reveal">
+                <div class="schedule-item">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <h4>Вторник и Четверг</h4>
+                    <p>Дни тренировок</p>
+                </div>
+                <div class="schedule-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <h4>17:00</h4>
+                    <p>Время начала</p>
+                </div>
+                <div class="schedule-item">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <h4>45 минут</h4>
+                    <p>Длительность</p>
+                </div>
+                <div class="schedule-item">
+                    <i class="fa-solid fa-users"></i>
+                    <h4>До 8 человек</h4>
+                    <p>Размер группы</p>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Групповые -->
+                <div class="price-card featured reveal">
+                    <h3>Группа 5-7 лет</h3>
+                    <div class="price-amount">4800 <span>₽/мес</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 2 раза в неделю (Вт, Чт)</li>
+                        <li><i class="fa-solid fa-check"></i> Мини-группа до 8 детей</li>
+                        <li><i class="fa-solid fa-check"></i> Игровой формат</li>
+                        <li><i class="fa-solid fa-check"></i> Развитие всех физ. качеств</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%;">Записаться</a>
+                    <p style="margin-top: 15px; font-size: 14px; color: #64748b;">Первое пробное занятие — <strong>500 ₽</strong>. Входит в стоимость абонемента при покупке. Разовое занятие (со второго раза) — 700 ₽.</p>
+                </div>
+
+                <!-- Индивидуальные -->
+                <div class="price-card reveal">
+                    <h3>Индивидуально (Дети)</h3>
+                    <div class="price-amount">1000 <span>₽/занятие</span></div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> 45 минут</li>
+                        <li><i class="fa-solid fa-check"></i> Подбор программы под ребенка</li>
+                        <li><i class="fa-solid fa-check"></i> Работа над отстающими зонами</li>
+                        <li><i class="fa-solid fa-check"></i> Удобное время</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%; color: var(--primary-blue); border-color: var(--primary-blue);">Узнать подробнее</a>
+                </div>
+
+                <!-- Взрослые / ГТО -->
+                <div class="price-card reveal">
+                    <h3>Взрослые / ГТО / Кадеты</h3>
+                    <div class="price-amount" style="font-size: 32px; margin-top: 15px;">По договоренности</div>
+                    <ul class="price-features">
+                        <li><i class="fa-solid fa-check"></i> Тренировки для взрослых</li>
+                        <li><i class="fa-solid fa-check"></i> Подготовка к сдаче ГТО</li>
+                        <li><i class="fa-solid fa-check"></i> Подготовка к поступлению в кадетские училища/институты</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%; color: var(--primary-blue); border-color: var(--primary-blue);">Обсудить задачу</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Присоединяйтесь!</h3>
+                    <p style="margin-bottom: 30px; color: #475569;">Остались вопросы или хотите записаться на первое пробное занятие? Напишите или позвоните мне напрямую.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <p style="font-size: 14px; color: #64748b;">Телефон / WhatsApp</p>
+                            <a href="tel:+79216793200" style="font-weight: 700; font-size: 20px;">+7 (921) 679-32-00</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <p style="font-size: 14px; color: #64748b;">Адрес зала</p>
+                            <p style="font-weight: 700; font-size: 18px;">Мурино, ул. Графская, 10<br><span style="font-weight: 400; font-size: 16px;">(на базе ЦО №4)</span></p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://t.me/aleksandr_manzhula" target="_blank" class="social-btn tg" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://vk.ru/aleksandr__manzhula" target="_blank" class="social-btn vk" title="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+                        <a href="https://wa.me/79216793200" target="_blank" class="social-btn wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Оставить заявку</h3>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" placeholder="Например: Анна" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Что интересует?</label>
+                            <select id="service">
+                                <option value="Группа 5-7 лет">Группа 5-7 лет (Пробное за 500р)</option>
+                                <option value="Индивидуальные">Индивидуальные занятия (дети)</option>
+                                <option value="Взрослые / ГТО">Взрослые / ГТО / Кадеты</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить в WhatsApp</button>
+                        <p style="text-align: center; font-size: 12px; color: #94a3b8; margin-top: 15px;">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Детский клуб ОФП «Темп». Мурино.</p>
+            <p style="font-size: 14px; opacity: 0.7; margin-top: 5px;">Тренер: Манжула Александр Сергеевич</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Плавная прокрутка (Smooth Scroll)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 2. Анимация появления элементов при скролле (Scroll Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Запуск при загрузке
+
+        // 3. Отправка формы в WhatsApp
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            
+            // Номер телефона в формате для WhatsApp API
+            const myPhone = "79216793200"; 
+            
+            const text = `Здравствуйте, Александр! Хочу записаться в клуб "Темп".%0A%0A*Имя:* ${name}%0A*Телефон:* ${phone}%0A*Интересует:* ${service}`;
+            
+            const url = `https://wa.me/${myPhone}?text=${text}`;
+            window.open(url, '_blank');
+        });
+
+        // 4. Мобильное меню (простое)
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileBtn.addEventListener('click', () => {
+            if (nav.style.display === 'block') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'block';
+                nav.style.position = 'absolute';
+                nav.style.top = '70px';
+                nav.style.left = '0';
+                nav.style.width = '100%';
+                nav.style.backgroundColor = 'var(--primary-blue)';
+                nav.style.padding = '20px';
+                nav.style.textAlign = 'center';
+                
+                // Стилизация списка для мобилки
+                const ul = nav.querySelector('ul');
+                ul.style.flexDirection = 'column';
+                ul.style.gap = '15px';
+            }
+        });
+    </script>
+</body>
+</html>
